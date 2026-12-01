@@ -38,7 +38,7 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.btnEvent).setOnClickListener { pushEvent() }
     }
 
-    private fun text(id: Int) = findViewById<EditText>(id).text.toString().trim()
+    private fun text(id: Int) = findViewById<TextView>(id).text.toString().trim()
 
     /** STEP 1: onUserLogin on BOTH instances. Composite ID is the Identity. */
     private fun login() {
@@ -55,7 +55,7 @@ class MainActivity : Activity() {
         // PARENT: Tamasha ID -> customer_tamasha_id
         val parentProfile = HashMap(base).apply { if (brandId.isNotEmpty()) put("customer_tamasha_id", brandId) }
         // CHILD: Tamasha ID -> customerid
-        val childProfile = HashMap(base).apply { if (brandId.isNotEmpty()) put("customerid", brandId) }
+        val childProfile = HashMap(base).apply { if (brandId.isNotEmpty()) put("customerId", brandId) }
 
         App.parent(this)?.onUserLogin(parentProfile)
         App.child(this)?.onUserLogin(childProfile)

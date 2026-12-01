@@ -10,6 +10,8 @@ val localProps = Properties().apply {
     if (f.exists()) f.inputStream().use { load(it) }
 }
 // local.properties (gitignored) wins over gradle.properties placeholders
+// OPT_REGION optional: blank/absent means the SDK default region
+fun optProp(name: String) = localProps.getProperty(name) ?: (project.findProperty(name) as String?) ?: ""
 fun prop(name: String) = localProps.getProperty(name) ?: (project.findProperty(name) as String?) ?: error("Missing property $name")
 
 android {
@@ -23,7 +25,9 @@ android {
         versionName = "1.0"
         manifestPlaceholders["PARENT_ACCOUNT_ID"] = prop("PARENT_ACCOUNT_ID")
         manifestPlaceholders["PARENT_TOKEN"] = prop("PARENT_TOKEN")
+        manifestPlaceholders["PARENT_REGION"] = optProp("PARENT_REGION")
         buildConfigField("String", "CHILD_ACCOUNT_ID", "\"${prop("CHILD_ACCOUNT_ID")}\"")
+        buildConfigField("String", "CHILD_REGION", "\"${optProp("CHILD_REGION")}\"")
         buildConfigField("String", "CHILD_TOKEN", "\"${prop("CHILD_TOKEN")}\"")
     }
     buildFeatures { buildConfig = true }

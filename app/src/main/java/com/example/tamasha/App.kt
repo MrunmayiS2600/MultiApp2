@@ -52,9 +52,12 @@ class App : Application() {
 
         /** CHILD project: additional instance created from BuildConfig credentials. */
         fun child(ctx: Context): CleverTapAPI? {
-            val cfg = CleverTapInstanceConfig.createInstance(
-                ctx, BuildConfig.CHILD_ACCOUNT_ID, BuildConfig.CHILD_TOKEN
-            )
+            val region = BuildConfig.CHILD_REGION
+            val cfg = if (region.isBlank()) {
+                CleverTapInstanceConfig.createInstance(ctx, BuildConfig.CHILD_ACCOUNT_ID, BuildConfig.CHILD_TOKEN)
+            } else {
+                CleverTapInstanceConfig.createInstance(ctx, BuildConfig.CHILD_ACCOUNT_ID, BuildConfig.CHILD_TOKEN, region)
+            }
             return CleverTapAPI.instanceWithConfig(ctx, cfg)
         }
 

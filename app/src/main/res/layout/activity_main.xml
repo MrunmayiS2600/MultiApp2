@@ -66,17 +66,17 @@
                     android:text="Event: video_watched&#10;Parent gets: tamasha_video_watched   |   Child gets: video_watched"
                     android:textColor="#FFFFFF" android:textSize="13sp" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp"
-                    android:text="Event properties (editable)" android:textColor="#B3FFFFFF" android:textSize="12sp" />
+                    android:text="Event properties (keys are fixed, enter the values)" android:textColor="#B3FFFFFF" android:textSize="12sp" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-            <EditText android:id="@+id/etK1" style="@style/GlassInput" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:hint="Key" android:text="plan" />
+            <TextView android:id="@+id/etK1" style="@style/GlassInput" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:gravity="center_vertical" android:text="plan" android:textColor="#B3FFFFFF" />
             <EditText android:id="@+id/etV1" style="@style/GlassInput" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="6dp" android:hint="Value" android:text="Premium" />
         </LinearLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-            <EditText android:id="@+id/etK2" style="@style/GlassInput" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:hint="Key" android:text="title" />
+            <TextView android:id="@+id/etK2" style="@style/GlassInput" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:gravity="center_vertical" android:text="title" android:textColor="#B3FFFFFF" />
             <EditText android:id="@+id/etV2" style="@style/GlassInput" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="6dp" android:hint="Value" android:text="Dil Se" />
         </LinearLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-            <EditText android:id="@+id/etK3" style="@style/GlassInput" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:hint="Key" android:text="genre" />
+            <TextView android:id="@+id/etK3" style="@style/GlassInput" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:gravity="center_vertical" android:text="genre" android:textColor="#B3FFFFFF" />
             <EditText android:id="@+id/etV3" style="@style/GlassInput" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="6dp" android:hint="Value" android:text="Drama" />
         </LinearLayout>
 

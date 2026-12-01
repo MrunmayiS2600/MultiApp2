@@ -15,6 +15,7 @@
         <!-- PARENT project = default CleverTap instance -->
         <meta-data android:name="CLEVERTAP_ACCOUNT_ID" android:value="${PARENT_ACCOUNT_ID}" />
         <meta-data android:name="CLEVERTAP_TOKEN" android:value="${PARENT_TOKEN}" />
+        <meta-data android:name="CLEVERTAP_REGION" android:value="${PARENT_REGION}" />
 
         <activity android:name=".MainActivity" android:exported="true"
             android:windowSoftInputMode="adjustResize">
