@@ -26,6 +26,7 @@ android {
         manifestPlaceholders["PARENT_ACCOUNT_ID"] = prop("PARENT_ACCOUNT_ID")
         manifestPlaceholders["PARENT_TOKEN"] = prop("PARENT_TOKEN")
         manifestPlaceholders["PARENT_REGION"] = optProp("PARENT_REGION")
+        buildConfigField("String", "PARENT_ACCOUNT_ID", "\"${prop("PARENT_ACCOUNT_ID")}\"")
         buildConfigField("String", "CHILD_ACCOUNT_ID", "\"${prop("CHILD_ACCOUNT_ID")}\"")
         buildConfigField("String", "CHILD_REGION", "\"${optProp("CHILD_REGION")}\"")
         buildConfigField("String", "CHILD_TOKEN", "\"${prop("CHILD_TOKEN")}\"")
