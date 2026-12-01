@@ -1,9 +1,11 @@
 package com.example.tamasha
 
 import android.app.Activity
+import android.app.ActivityManager
+import android.app.AlertDialog
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
-import android.widget.EditText
 import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -11,11 +13,19 @@ import androidx.core.view.WindowInsetsCompat
 class MainActivity : Activity() {
 
     companion object {
-        /** Fixed event name for this app; only the properties are user-entered. */
+        /** Fixed event name for this app; only the property values are user-entered. */
         const val EVENT_NAME = "video_watched"
+
+        private const val PREFS = "session"
+        private const val K_LOGGED_IN = "logged_in"
+        private const val K_COMPOSITE = "composite"
+        private const val K_PHONE = "phone"
+        private const val K_EMAIL = "email"
+        private const val K_BRAND_ID = "brand_id"
     }
 
     private lateinit var log: TextView
+    private val prefs by lazy { getSharedPreferences(PREFS, MODE_PRIVATE) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,9 +46,33 @@ class MainActivity : Activity() {
 
         findViewById<Button>(R.id.btnLogin).setOnClickListener { login() }
         findViewById<Button>(R.id.btnEvent).setOnClickListener { pushEvent() }
+        findViewById<Button>(R.id.btnLogout).setOnClickListener { confirmLogout() }
+
+        render()
     }
 
     private fun text(id: Int) = findViewById<TextView>(id).text.toString().trim()
+
+    private fun show(id: Int, visible: Boolean) {
+        findViewById<View>(id).visibility = if (visible) View.VISIBLE else View.GONE
+    }
+
+    /** Logged out: login form only. Logged in: profile + event trigger + logout. */
+    private fun render() {
+        val loggedIn = prefs.getBoolean(K_LOGGED_IN, false)
+        show(R.id.cardLogin, !loggedIn)
+        show(R.id.cardProfile, loggedIn)
+        show(R.id.cardEvent, loggedIn)
+        show(R.id.btnLogout, loggedIn)
+        if (loggedIn) {
+            val composite = prefs.getString(K_COMPOSITE, "") ?: ""
+            findViewById<TextView>(R.id.tvAvatar).text = composite.take(1).uppercase()
+            findViewById<TextView>(R.id.tvProfileName).text = composite
+            findViewById<TextView>(R.id.tvPhoneVal).text = prefs.getString(K_PHONE, "").orEmpty().ifEmpty { "-" }
+            findViewById<TextView>(R.id.tvEmailVal).text = prefs.getString(K_EMAIL, "").orEmpty().ifEmpty { "-" }
+            findViewById<TextView>(R.id.tvBrandVal).text = prefs.getString(K_BRAND_ID, "").orEmpty().ifEmpty { "-" }
+        }
+    }
 
     /** STEP 1: onUserLogin on BOTH instances. Composite ID is the Identity. */
     private fun login() {
@@ -54,14 +88,26 @@ class MainActivity : Activity() {
 
         // PARENT: Tamasha ID -> customer_tamasha_id
         val parentProfile = HashMap(base).apply { if (brandId.isNotEmpty()) put("customer_tamasha_id", brandId) }
-        // CHILD: Tamasha ID -> customerid
+        // CHILD: Tamasha ID -> customerId
         val childProfile = HashMap(base).apply { if (brandId.isNotEmpty()) put("customerId", brandId) }
 
         App.parent(this)?.onUserLogin(parentProfile)
         App.child(this)?.onUserLogin(childProfile)
 
-        findViewById<TextView>(R.id.tvStatus).text = "● Logged in as $composite"
+        // keep the session until the user logs out
+        prefs.edit()
+            .putBoolean(K_LOGGED_IN, true)
+            .putString(K_COMPOSITE, composite)
+            .putString(K_PHONE, phone)
+            .putString(K_EMAIL, email)
+            .putString(K_BRAND_ID, brandId)
+            .commit()
+        listOf(R.id.etComposite, R.id.etPhone, R.id.etEmail, R.id.etBrandId).forEach {
+            findViewById<TextView>(it).text = ""
+        }
+
         append("onUserLogin sent\n  PARENT: $parentProfile\n  CHILD : $childProfile")
+        render()
     }
 
     /** STEP 2: event to BOTH. Parent gets "tamasha_<event>", child gets the plain name. */
@@ -82,6 +128,25 @@ class MainActivity : Activity() {
         App.child(this)?.pushEvent(name, props)
 
         append("pushEvent sent\n  PARENT: $parentName $props\n  CHILD : $name $props")
+    }
+
+    private fun confirmLogout() {
+        AlertDialog.Builder(this)
+            .setTitle("Log out?")
+            .setMessage("This clears all data and the profile stored on this device. You will need to log in again.")
+            .setPositiveButton("Log out") { _, _ -> logout() }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    /**
+     * Wipes everything stored by the app: our session, the CleverTap SDK's local profile,
+     * device id and queues, and the FCM token. The process is killed; the next launch starts
+     * fresh and anonymous until the user logs in again.
+     */
+    private fun logout() {
+        prefs.edit().clear().commit()
+        (getSystemService(ACTIVITY_SERVICE) as ActivityManager).clearApplicationUserData()
     }
 
     private fun append(msg: String) {

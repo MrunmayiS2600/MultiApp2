@@ -53,4 +53,7 @@
         <item name="android:textColor">#FFFFFF</item>
         <item name="android:textSize">12sp</item>
     </style>
+    <style name="GlassButtonOutline" parent="GlassButton">
+        <item name="android:background">@drawable/bg_button_outline</item>
+    </style>
 </resources>
