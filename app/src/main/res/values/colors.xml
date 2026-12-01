@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg1">#1A0B1E</color>
+    <color name="bg2">#4A0E3F</color>
+    <color name="bg3">#7A1F2B</color>
+    <color name="accent1">#FF3D77</color>
+    <color name="accent2">#FFB020</color>
+    <color name="blob1">#99EC4899</color>
+    <color name="blob1_edge">#00EC4899</color>
+    <color name="blob2">#99F59E0B</color>
+    <color name="blob2_edge">#00F59E0B</color>
+    <color name="blob3">#998B5CF6</color>
+    <color name="blob3_edge">#008B5CF6</color>
+</resources>
